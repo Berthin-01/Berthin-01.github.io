@@ -9,6 +9,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
+  color-scheme: dark;
   /* Colors */
   --clr-bg:        #050b15;
   --clr-bg2:       #0a1628;
@@ -34,6 +35,23 @@
   --dur:           0.3s;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --clr-bg:        #f7f9fc;
+  --clr-bg2:       #eef3f8;
+  --clr-bg3:       #dce7f0;
+  --clr-primary:   #087894;
+  --clr-primary2:  #7038c0;
+  --clr-accent:    #087b86;
+  --clr-text:      #142439;
+  --clr-muted:     #52657c;
+  --clr-border:    rgba(29,66,95,0.16);
+  --clr-card:      rgba(255,255,255,0.94);
+  --clr-card2:     rgba(245,249,252,0.98);
+  --grad-main:     linear-gradient(135deg, #087894 0%, #7038c0 100%);
+  --grad-glow:     radial-gradient(ellipse at center, rgba(8,120,148,0.12) 0%, transparent 70%);
+}
+
 html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
@@ -42,6 +60,7 @@ body {
   color: var(--clr-text);
   overflow-x: hidden;
   line-height: 1.7;
+  transition: background-color var(--dur) ease, color var(--dur) ease;
 }
 
 /* ---- SCROLLBAR ---- */
@@ -201,7 +220,7 @@ body {
 }
 .nav-container {
   max-width: 1200px; margin: 0 auto; padding: 0 24px;
-  display: flex; align-items: center; gap: 40px;
+  display: flex; align-items: center; gap: 24px;
 }
 .nav-logo {
   font-family: 'Fira Code', monospace;
@@ -212,7 +231,7 @@ body {
 }
 .logo-bracket { color: var(--clr-muted); }
 .nav-links {
-  display: flex; gap: 36px; list-style: none;
+  display: flex; gap: 24px; list-style: none;
 }
 .nav-link {
   color: var(--clr-muted); text-decoration: none;
@@ -244,9 +263,19 @@ body {
   transition: all var(--dur) var(--ease); white-space: nowrap;
 }
 .nav-cv-btn:hover {
-  background: rgba(0,212,255,0.2); color: #fff;
+  background: rgba(0,212,255,0.2); color: var(--clr-text);
   border-color: var(--clr-primary); transform: translateY(-1px);
 }
+.theme-toggle {
+  width: 40px; height: 40px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  border: 1px solid var(--clr-border); border-radius: 50%;
+  background: var(--clr-card); color: var(--clr-text);
+  font-size: 1.1rem; cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.theme-toggle:hover { background: var(--clr-bg3); border-color: var(--clr-primary); transform: translateY(-2px); }
+.theme-toggle:focus-visible { outline: 3px solid var(--clr-primary); outline-offset: 3px; }
 .info-cv-link {
   color: var(--clr-primary); font-weight: 600; text-decoration: none;
   display: inline-flex; align-items: center; gap: 4px;
@@ -492,7 +521,7 @@ body {
 .lang-item { margin-bottom: 18px; }
 .lang-header {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 8px; font-size: 0.9rem; font-weight: 500;
+  margin-bottom: 0; font-size: 0.9rem; font-weight: 500;
 }
 .lang-level { font-size: 0.8rem; color: var(--clr-muted); }
 .lang-bar {
@@ -839,6 +868,13 @@ body {
 /* ================================
    RESPONSIVE
    ================================ */
+@media (max-width: 1100px) {
+  .nav-container { gap: 16px; }
+  .nav-links, .nav-cta { display: none; }
+  .burger { display: flex; }
+  .mobile-menu { display: block; }
+}
+
 @media (max-width: 1024px) {
   .hero { flex-direction: column; text-align: center; }
   .hero-content { max-width: 100%; }
@@ -876,3 +912,33 @@ body {
   .hero-avatar img { width: 180px; height: 180px; }
   .social-links { flex-direction: column; }
 }
+
+/* Light theme adjustments for elements with fixed dark-theme colors. */
+:root[data-theme="light"] .navbar.scrolled {
+  background: rgba(247,249,252,0.92);
+}
+:root[data-theme="light"] .mobile-menu {
+  background: rgba(247,249,252,0.97);
+}
+:root[data-theme="light"] .stack-tag {
+  background: rgba(112,56,192,0.08);
+  color: #5b2aa8;
+  border-color: rgba(112,56,192,0.2);
+}
+:root[data-theme="light"] .tag-highlight,
+:root[data-theme="light"] .attestation-badge {
+  color: #18743a;
+}
+:root[data-theme="light"] .skill-bar {
+  background: rgba(20,36,57,0.1);
+}
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group textarea {
+  background: rgba(20,36,57,0.035);
+}
+:root[data-theme="light"] .form-group input::placeholder,
+:root[data-theme="light"] .form-group textarea::placeholder {
+  color: #738196;
+}
+:root[data-theme="light"] .form-success { color: #18743a; }
+:root[data-theme="light"] .form-error { color: #b42318; }

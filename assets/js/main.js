@@ -4,6 +4,33 @@
    ============================================================ */
 'use strict';
 
+/* ---- Color theme ---- */
+const themeToggle = document.getElementById('themeToggle');
+const themeColorMeta = document.getElementById('themeColorMeta');
+
+function setTheme(theme, persist = false) {
+  const isLight = theme === 'light';
+  document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+
+  if (themeToggle) {
+    themeToggle.textContent = isLight ? '☀️' : '🌙';
+    themeToggle.title = isLight ? 'Thème clair' : 'Thème sombre';
+    themeToggle.setAttribute('aria-pressed', String(isLight));
+  }
+  if (themeColorMeta) themeColorMeta.setAttribute('content', isLight ? '#f7f9fc' : '#050b15');
+
+  if (persist) {
+    try { localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark'); }
+    catch (_) { }
+  }
+}
+
+setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+themeToggle && themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  setTheme(nextTheme, true);
+});
+
 /* ---- Custom Cursor ---- */
 const cursor = document.getElementById('cursor');
 const follower = document.getElementById('cursorFollower');
@@ -110,8 +137,9 @@ if (canvas) {
 
 /* ---- Typing Effect ---- */
 const roles = [
-  'Data et Intelligence Artificielle',
-  'Data Science et Intelligence Artificielle'
+  'Data Analyst',
+  'Data Scientist',
+  'Ingénieur en Intelligence Artificielle'
 ];
 const typingEl = document.getElementById('typingText');
 if (typingEl) {
@@ -162,10 +190,12 @@ function updateActiveNav() {
 const burger = document.getElementById('burger');
 const mobileMenu = document.getElementById('mobileMenu');
 burger && burger.addEventListener('click', () => {
-  mobileMenu.classList.toggle('open');
+  const isOpen = mobileMenu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', String(isOpen));
 });
 document.querySelectorAll('.mob-link').forEach(link => {
   link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  link.addEventListener('click', () => burger && burger.setAttribute('aria-expanded', 'false'));
 });
 
 /* ---- Smooth scroll for all anchor links ---- */
